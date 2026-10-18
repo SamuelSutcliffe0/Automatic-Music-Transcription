@@ -4,7 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 const Tabs: React.FC = () => {
     const navigate = useNavigate();
     const [error, setError] = useState("");
-    const [tabs, setTabs] = useState("");
+    const [tabs, setTabs] = useState<string[]>([]);
 
     const handleLogout = async () => {
         setError("");
@@ -24,13 +24,14 @@ const Tabs: React.FC = () => {
         try {
             const res = await fetch("http://localhost:5000/display_tabs", {
                 method: "GET",
-                credentials: "include"
+                credentials: "include" 
             });
             const data = await res.json();
             if (data.error) return setError(data.error);
-            if (data.message) return setTabs(data.message);
-            ;
-        } catch {
+            if (data.message) {
+                const arr = Object.keys(data.message).map(key => data.message[key]);
+                setTabs(arr);
+        }} catch {
             setError("Something went wrong. Please try again.");
         }
     };
@@ -43,13 +44,19 @@ const Tabs: React.FC = () => {
         <div>
             {error && <p style={{ color: "red" }}>{error}</p>}
             <h1>Tabs:</h1>
-            <p>{tabs}</p>
-            <li> <Link to="/welcome">Back</Link> </li>
+
+            <p>
+                {tabs.map((formatted, index) => (
+                    <pre key={index} style={{ marginBottom: "20px", fontFamily: "monospace" }}>
+                        Tab {index}: <br/>{formatted}
+                    </pre>
+                ))}
+            </p>
+
+            <li><Link to="/welcome">Back</Link></li>
             <button onClick={handleLogout}>Logout</button>
         </div>
-        
     );
-
 };
  
-export default Tabs;    
+export default Tabs;

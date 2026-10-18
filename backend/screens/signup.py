@@ -29,9 +29,7 @@ class SignUpScreen:
             return jsonify({"error": "Passwords Don't Match"})
 
         # SQL query to check username not taken
-        self.cursor.execute(
-            "SELECT 1 FROM Users WHERE username=%s", (username,)
-        )
+        self.cursor.execute("SELECT 1 FROM Users WHERE username=%s", (username,))
         row = self.cursor.fetchone()
         if row:
             return jsonify({"error": "Username Already Taken"})

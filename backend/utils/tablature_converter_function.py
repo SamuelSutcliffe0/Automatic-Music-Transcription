@@ -1,20 +1,23 @@
 from .imports import *
+from .tab_nodes_function import *
+
 
 def convert_to_tablature_form(head: TabNode):
 
     tab = []
-    tab.append(["e","B","G","D","A","E"])
+    tab.append(["|e", "|B", "|G", "|D", "|A", "|E"])
 
-    current = head 
+    current = head
     while current:
-        
+        string_number = current.get_string_number()
+        fret_number = current.get_fret_number()
         note = []
 
-        for i in range(1,7):
-            if i == current.string_number:
-                note.append(current.fret_number)
+        for i in range(1, 7):
+            if i == string_number:
+                note.append(f"-{fret_number}-")
             else:
-                note.append("-")
+                note.append("---" if fret_number < 10 else "----")
         tab.append(note)
 
         current = current.next
@@ -22,8 +25,4 @@ def convert_to_tablature_form(head: TabNode):
     tab.append(["|" for _ in range(6)])
     tab = np.array(tab)
 
-    return tab.T
-
-
-        
-
+    return tab.T.tolist()

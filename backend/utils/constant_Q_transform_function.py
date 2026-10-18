@@ -10,7 +10,7 @@ def constant_q_transform(
     bins_per_octave: int = 12,
 ):
 
-    # define variable   s
+    # define variables
     x = np.array(input_signal)
     sample_f = sample_frequency
     k = frequency_bins

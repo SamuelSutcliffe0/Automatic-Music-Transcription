@@ -4,7 +4,9 @@ from .imports import *
 class TabsScreen:
     def __init__(self, app):
         self.app = app
-        self.app.add_url_rule("/display_tabs", view_func=self.display_tabs, methods=["GET"])
+        self.app.add_url_rule(
+            "/display_tabs", view_func=self.display_tabs, methods=["GET"]
+        )
 
         self.db, self.cursor = utils.connect()
 
@@ -16,7 +18,7 @@ class TabsScreen:
         # check if the user's session exists
         if not session["username"] and not session["user_id"]:
             return jsonify({"error": "Login Error, please try relogging in"})
-            
+
         # take all the tab_ids that match with the user_id
         user_id = session["user_id"]
         self.cursor.execute(
@@ -24,14 +26,18 @@ class TabsScreen:
         )
         row = self.cursor.fetchall()
 
-
         # for each tab_id, recreate the tab and add it to the output
-        output = []
-        for tab_id in row:
-            tab_id = tab_id[0] # remove from tuple 
+        output = {}
+        for i in range(len(row)):
+            tab_id = row[i][0]
             head = utils.reconstruct_tabnodes(tab_id)
-            output.append({tab_id : utils.convert_to_tablature_form(head)})
+            tab = utils.convert_to_tablature_form(head)
+
+            formatted = "\n".join(
+            " ".join(str(x) for x in row)
+            for row in tab
+            )
+
+            output[str(i+1)] = formatted
 
         return jsonify({"message": output})
-
-

@@ -16,9 +16,9 @@ const Upload: React.FC = () => {
             formData.append("file", acceptedFiles[0]);
 
             const res = await axios.post(
-                "http://localhost:5000/upoad_tab",
+                "http://localhost:5000/upload_tab",
                 formData,
-                { headers: { "Content-Type": "multipart/form-data" } }
+                { headers: { "Content-Type": "multipart/form-data" }, withCredentials: true }
             );
             
             if (res.data.message === "upload successful") {
@@ -29,9 +29,6 @@ const Upload: React.FC = () => {
                 }, 5000);
             } else if (res.data.error) {
                 setError(res.data.error);
-                setMessage("Upload Audio Files Here (.wav)");
-            } else {
-                setError("Unexpected response from server.");
                 setMessage("Upload Audio Files Here (.wav)");
             }
 

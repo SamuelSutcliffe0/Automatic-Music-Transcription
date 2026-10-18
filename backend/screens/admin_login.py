@@ -4,7 +4,9 @@ from .imports import *
 class AdminLoginScreen:
     def __init__(self, app):
         self.app = app
-        self.app.add_url_rule("/admin_login", view_func=self.admin_login, methods=["POST"])
+        self.app.add_url_rule(
+            "/admin_login", view_func=self.admin_login, methods=["POST"]
+        )
 
         self.db, self.cursor = utils.connect()
 

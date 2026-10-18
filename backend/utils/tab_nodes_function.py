@@ -1,4 +1,5 @@
 from .imports import *
+from .connection_functions import connect
 
 
 class TabNode:
@@ -6,7 +7,7 @@ class TabNode:
         self.__string_number = string_number
         self.__fret_number = fret_number
         self.next = None
-        
+
     def get_string_number(self):
         return self.__string_number
 
@@ -14,7 +15,15 @@ class TabNode:
         return self.__fret_number
 
 
-def decustruct_tabnodes(tab_id: int, head: TabNode, cursor, db) -> None:
+def deconstruct_tabnodes(head: TabNode, user_id: int) -> None:
+
+    db, cursor = connect()
+
+    cursor.execute("INSERT INTO Tabs (user_id) VALUES (%s)", (user_id,))
+    db.commit()
+
+    tab_id = cursor.lastrowid
+
     order_id = 1
     current = head
     while current:
@@ -24,22 +33,25 @@ def decustruct_tabnodes(tab_id: int, head: TabNode, cursor, db) -> None:
             "INSERT INTO TabNodes (tab_id, order_id, string_number, fret_number) VALUES (%s, %s, %s, %s)",
             (tab_id, order_id, string_number, fret_number),
         )
-        db.commit()
         current = current.next
         order_id += 1
 
+    db.commit()
 
-def reconstuct_tabnodes(tab_id: int, cursor) -> TabNode | None:
+
+def reconstruct_tabnodes(tab_id: int) -> TabNode | None:
+
+    _, cursor = connect()
     cursor.execute(
         "SELECT string_number, fret_number FROM TabNodes WHERE tab_id=%s ORDER BY order_id",
         (tab_id,),
     )
     rows = cursor.fetchall()
-    dummie = TabNode()
-    current = dummmie
+    dummy = TabNode()
+    current = dummy
     for node in rows:
         next = TabNode(node[0], node[1])
         current.next = next
         current = next
 
-    return dummie.next
+    return dummy.next

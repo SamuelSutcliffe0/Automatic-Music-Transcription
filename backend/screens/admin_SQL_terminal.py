@@ -5,8 +5,12 @@ class AdminSQLTerminalScreen:
     def __init__(self, app):
         self.app = app
         self.app.add_url_rule("/admin_SQL", view_func=self.admin_SQL, methods=["POST"])
-        self.app.add_url_rule("/admin_logout", view_func=self.admin_logout, methods=["POST"])
-        self.app.add_url_rule("/admin_stats", view_func=self.admin_stats, methods=["GET"])
+        self.app.add_url_rule(
+            "/admin_logout", view_func=self.admin_logout, methods=["POST"]
+        )
+        self.app.add_url_rule(
+            "/admin_stats", view_func=self.admin_stats, methods=["GET"]
+        )
 
         self.db, self.cursor = utils.connect()
 
@@ -55,17 +59,12 @@ class AdminSQLTerminalScreen:
         SELECT AVG(COUNT(tab_id)) FROM Users, Tabs
         WHERE Tabs.user_id = Users.user_id
         """)
-        average_tabs_per_user = self.cursor.fetchone() 
+        average_tabs_per_user = self.cursor.fetchone()
 
-        #average tab length across all users
+        # average tab length across all users
         average_tab_length = None
         self.cursor.execute("""
         SELECT AVG(COUNT(order_id)) FROM Users, Tabs, TabNodes
         WHERE Tabs.user_id = Users.user_id
         AND Tabs.tab_id = TabNodes.tab_id
         """)
-
-
-
-        
-

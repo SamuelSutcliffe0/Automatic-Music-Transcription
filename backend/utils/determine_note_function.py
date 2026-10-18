@@ -1,7 +1,7 @@
 from .imports import *
 
 
-def build_guitar_fretboard(max_fret=20):
+def build_guitar_fretboard(max_fret=12):
 
     open_strings = {
         "1": 82.41,
@@ -48,10 +48,6 @@ def partition(array: list, low: int, high: int):
         if i >= j:
             return j
         array[i], array[j] = array[j], array[i]
-
-
-fretboard = build_guitar_fretboard()
-quicksort(fretboard, 0, len(fretboard) - 1)
 
 
 def determine_note(frequency: int) -> dict[int, int, float]:
