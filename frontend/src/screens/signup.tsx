@@ -38,12 +38,17 @@ const Signup: React.FC = () => {
     <div>
         {error && <p style={{ color: "red" }}>{error}</p>}
         <form onSubmit={handleSubmit}>
+            <p>Usernames must start with a capital letter</p>
+            <p>Usernames must contain only alphanumerics and underscores</p>
             <input
                 type="text"
                 placeholder="Username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
             />
+            <p>Passwords must contain at least 3 out of 4 of uppercase, lowercase, special character or digit</p>
+            <p>Passwords must be a minimium of 8 charcters long</p>
+            <p>Passwords must NOT contain your username</p>
             <input
                 type="password"
                 placeholder="Password"

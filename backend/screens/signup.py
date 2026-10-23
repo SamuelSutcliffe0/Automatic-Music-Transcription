@@ -33,6 +33,9 @@ class SignUpScreen:
         row = self.cursor.fetchone()
         if row:
             return jsonify({"error": "Username Already Taken"})
+            
+        if not valid(username,password):
+            return jsonify({"error": "Inavlid Username or Password (Didn't meet complexity standards)"})
 
         # SQL to add the new user to database
         self.cursor.execute(
@@ -41,3 +44,25 @@ class SignUpScreen:
         )
         self.db.commit()
         return jsonify({"message": "Signup Successful"})
+
+    def valid(self,username,password):
+
+        if len(password) < 8:
+            return False
+        if re.search(re.escape(username), password):
+            return False
+
+        if not re.match(r"^[A-Z][A-Za-z0-9_]*{4,39}$", username):
+            return False 
+
+        categories = 0
+        if re.search(r"[a-z]", password): 
+            categories += 1
+        if re.search(r"[A-Z]", password): 
+            categories += 1
+        if re.search(r"[0-9]", password): 
+            categories += 1
+        if re.search(r"[^\w]", password): 
+            categories += 1
+        return categories >= 3
+
