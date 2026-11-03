@@ -13,8 +13,8 @@ def convert_to_tablature_form(head: TabNode):
         fret_number = current.get_fret_number()
         note = []
 
-        for i in range(1, 7):
-            if i == string_number:
+        for i in range(6, 0, -1):
+            if str(i) == str(string_number):
                 note.append(f"-{fret_number}-")
             else:
                 note.append("---" if fret_number < 10 else "----")

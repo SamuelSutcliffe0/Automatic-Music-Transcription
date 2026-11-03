@@ -10,6 +10,8 @@ class Website:
     def __init__(self):
         # Create Flask app backend
         self.app = Flask(__name__)
+
+        # Secret key used to hide cookies, reverts to dev_secret if SECRET KEY not in .env file or .env doesn't exist
         self.app.secret_key = os.environ.get("SECRET_KEY", "dev_secret")
 
         # Handle session keys
