@@ -1,8 +1,14 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom"
-import Button from '@mui/material/Button';
-import TextField from "@mui/material/TextField";
-import Alert from '@mui/material/Alert';
+import { useNavigate } from "react-router-dom"
+import {
+    Alert,
+    Box,
+    Button,
+    Card,
+    Stack,
+    TextField,
+    Typography,
+} from "@mui/material";
  
 const AdminLogin: React.FC = () => {
     const [username, setUsername] = useState("");
@@ -37,28 +43,39 @@ const AdminLogin: React.FC = () => {
     };
 
     return (
-    <div>
-        {error && <Alert severity="error">{error}</Alert>}
-        <form onSubmit={handleSubmit}>
-            <TextField
-                type="text"
-                placeholder="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-            />
-            <TextField
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <Button type="submit">Admin Log In</Button>
-        </form>
-        <li> <Link to="/">Home</Link> </li>
-    </div>
-);
-
+        <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
+                <form onSubmit={handleSubmit}>
+                    <Stack spacing={2}>
+                        <Typography variant="h1">
+                            Admin Login
+                        </Typography>
+                            {error && (
+                            <Alert severity="error">
+                                {error}
+                            </Alert>)}
+                        <TextField
+                            label="Username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}/>
+                        <TextField
+                            label="Password"
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}/>
+                        <Button type="submit">
+                            Admin Log In
+                        </Button>
+                        <Button
+                            variant="text"
+                            onClick={() => redirect("/")}>
+                            Home
+                        </Button>
+                    </Stack>
+                </form>
+            </Card>
+        </Box>
+    );
 };
-
 
 export default AdminLogin;

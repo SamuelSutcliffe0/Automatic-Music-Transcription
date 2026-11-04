@@ -1,13 +1,21 @@
 import React, { useCallback, useState } from "react";
-import { Link } from 'react-router-dom';
+import { useNavigate } from "react-router-dom"
 import { useDropzone } from "react-dropzone";
 import axios from "axios";
-import Button from '@mui/material/Button';
-import Alert from '@mui/material/Alert';
+import {
+    Alert,
+    Box,
+    Button,
+    Card,
+    Stack,
+    TextField,
+    Typography,
+} from "@mui/material";
 
 const Upload: React.FC = () => {
     const [message, setMessage] = useState("Upload Audio Files Here (.wav)");
     const [error, setError] = useState("");
+    const redirect = useNavigate()
 
     const onDrop = useCallback(async (acceptedFiles: File[]) => {
         setError("");
@@ -46,14 +54,20 @@ const Upload: React.FC = () => {
     });
 
     return (
-        <div>
+        <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
             {error && <Alert severity="error">{error}</Alert>}
-            <div {...getRootProps()}>
+            <Button {...getRootProps()}>
                 <input {...getInputProps()} />
                 <p>{message}</p>
-            </div>
-            <li> <Link to="/welcome">Back</Link> </li>
-        </div>
+            </Button>
+            <Button
+                variant="text"
+                onClick={() => redirect("/welcome")}>
+                Back
+            </Button>
+            </Card>
+        </Box>
     );
 };
 
