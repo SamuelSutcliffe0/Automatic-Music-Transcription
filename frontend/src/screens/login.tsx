@@ -1,63 +1,98 @@
 import React, { useState } from "react";
-import { useNavigate, Link } from "react-router-dom"
- 
+import { useNavigate } from "react-router-dom";
+
+import {
+    Alert,
+    Box,
+    Button,
+    Card,
+    Stack,
+    TextField,
+    Typography,
+} from "@mui/material";
+
 const Login: React.FC = () => {
+
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
-    const redirect = useNavigate()
-    
+
+    const redirect = useNavigate();
 
     const handleSubmit = async (event: React.FormEvent) => {
+
         event.preventDefault();
         setError("");
 
         try {
+
             const res = await fetch("http://localhost:5000/login", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                },
                 credentials: "include",
                 body: JSON.stringify({
                     username,
                     password,
-                })
+                }),
             });
 
             const data = await res.json();
 
-            if (data.error) return setError(data.error);
-            if (data.message === "Login Successful")  redirect("/welcome");
+            if (data.error) {
+                setError(data.error);
+                return;
+            }
+
+            if (data.message === "Login Successful") {
+                redirect("/welcome");
+            }
+
         } catch {
             setError("Something went wrong. Please try again.");
         }
-        
     };
 
     return (
-    <div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <form onSubmit={handleSubmit}>
-            <input
-                type="text"
-                placeholder="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-            />
-            <input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <button type="submit">Log In</button>
-        </form>
-
-        <li> <Link to="/signup">No Account Yet? Sign Up Here</Link> </li>
-        <li> <Link to="/">Home</Link> </li>
-    </div>
-);
-
+        <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
+                <form onSubmit={handleSubmit}>
+                    <Stack spacing={2}>
+                        <Typography variant="h1">
+                            Login
+                        </Typography>
+                            {error && (
+                            <Alert severity="error">
+                                {error}
+                            </Alert>)}
+                        <TextField
+                            label="Username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}/>
+                        <TextField
+                            label="Password"
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}/>
+                        <Button type="submit">
+                            Log In
+                        </Button>
+                        <Button
+                            variant="text"
+                            onClick={() => redirect("/signup")}>
+                            No Account Yet? Sign Up Here
+                        </Button>
+                        <Button
+                            variant="text"
+                            onClick={() => redirect("/")}>
+                            Home
+                        </Button>
+                    </Stack>
+                </form>
+            </Card>
+        </Box>
+    );
 };
-
 
 export default Login;

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
  
 const Tabs: React.FC = () => {
     const navigate = useNavigate();
@@ -42,7 +44,7 @@ const Tabs: React.FC = () => {
 
     return (
         <div>
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && <Alert severity="error">{error}</Alert>}
             <h1>Tabs:</h1>
 
             <p>
@@ -54,7 +56,7 @@ const Tabs: React.FC = () => {
             </p>
 
             <li><Link to="/welcome">Back</Link></li>
-            <button onClick={handleLogout}>Logout</button>
+            <Button onClick={handleLogout}>Logout</Button>
         </div>
     );
 };

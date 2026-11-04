@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate} from "react-router-dom"
+import Button from '@mui/material/Button';
+import TextField from "@mui/material/TextField";
+import Alert from '@mui/material/Alert';
  
 const AdminSQLTerminal: React.FC = () => {
     const [query, setQuery] = useState("")
@@ -48,20 +51,20 @@ const AdminSQLTerminal: React.FC = () => {
 
     return (
     <div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <Alert severity="error">{error}</Alert>}
         <h1>Admin SQL Terminal</h1>
         <p>Use this terminal to make manual edits to the SQL database</p>
         <form onSubmit={handleSubmit}>
-            <input
+            <TextField
                 type="text"
                 placeholder="Enter SQL Query Here"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
             />
-            <button type="submit">Execute Query</button>
+            <Button type="submit">Execute Query</Button>
         </form>
         <p dangerouslySetInnerHTML={{ __html: response }} />
-        <button onClick={handleAdminLogout}>Logout</button>
+        <Button onClick={handleAdminLogout}>Logout</Button>
     </div>
 );
 

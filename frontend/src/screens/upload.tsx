@@ -2,6 +2,8 @@ import React, { useCallback, useState } from "react";
 import { Link } from 'react-router-dom';
 import { useDropzone } from "react-dropzone";
 import axios from "axios";
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
 
 const Upload: React.FC = () => {
     const [message, setMessage] = useState("Upload Audio Files Here (.wav)");
@@ -45,7 +47,7 @@ const Upload: React.FC = () => {
 
     return (
         <div>
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {error && <Alert severity="error">{error}</Alert>}
             <div {...getRootProps()}>
                 <input {...getInputProps()} />
                 <p>{message}</p>

@@ -1,19 +1,41 @@
 import React from "react";
-import { Link } from "react-router-dom"
- 
+import { useNavigate } from "react-router-dom";
+
+import {
+    Box,
+    Button,
+    Card,
+    Stack,
+    Typography,
+} from "@mui/material";
+
 const Home: React.FC = () => {
 
+    const navigate = useNavigate();
+    
     return (
-        <div>
-            <h1>Home Page</h1>
-            <li> <Link to="/about">About</Link> </li>
-            <li> <Link to="/signup">Sign Up</Link> </li>
-            <li> <Link to="/login">Log In</Link> </li>
-            <li> <Link to="/admin_login">Admin Log In</Link> </li>
-        </div>
-        
+        <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
+                <Stack spacing={2}>
+                    <Typography variant="h1">
+                        Home Page
+                    </Typography>
+                    <Button onClick={() => navigate("/about")}>
+                        About
+                    </Button>
+                    <Button onClick={() => navigate("/signup")}>
+                        Sign Up
+                    </Button>
+                    <Button onClick={() => navigate("/login")}>
+                        Log In
+                    </Button>
+                    <Button onClick={() => navigate("/admin_login")}>
+                        Admin Log In
+                    </Button>
+                </Stack>
+            </Card>
+        </Box>
     );
-
 };
- 
-export default Home;    
+
+export default Home;

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./screens/home";
+
 import Login from "./screens/login";
 import Signup from "./screens/signup";
 import Welcome from "./screens/welcome";
@@ -10,8 +11,13 @@ import AdminSQLTerminal from "./screens/admin_SQL"
 import AdminLogin from "./screens/admin_login";
 import Upload from "./screens/upload";
 
+import { ThemeProvider } from "@mui/material/styles";
+import globalTheme from "./theme/theme"
+
+
 function App() {
   return (
+    <ThemeProvider theme={globalTheme}>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -26,6 +32,7 @@ function App() {
         <Route path="/upload" element={<Upload />} />
       </Routes>
     </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

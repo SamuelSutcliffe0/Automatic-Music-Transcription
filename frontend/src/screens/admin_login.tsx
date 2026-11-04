@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom"
+import Button from '@mui/material/Button';
+import TextField from "@mui/material/TextField";
+import Alert from '@mui/material/Alert';
  
 const AdminLogin: React.FC = () => {
     const [username, setUsername] = useState("");
@@ -35,21 +38,21 @@ const AdminLogin: React.FC = () => {
 
     return (
     <div>
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {error && <Alert severity="error">{error}</Alert>}
         <form onSubmit={handleSubmit}>
-            <input
+            <TextField
                 type="text"
                 placeholder="Username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
             />
-            <input
+            <TextField
                 type="password"
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
-            <button type="submit">Admin Log In</button>
+            <Button type="submit">Admin Log In</Button>
         </form>
         <li> <Link to="/">Home</Link> </li>
     </div>
