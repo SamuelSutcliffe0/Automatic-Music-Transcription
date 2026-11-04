@@ -9,7 +9,7 @@ def create_tab(audio_file):
     audio_track, sample_frequency = librosa.load(audio_file)
     length = len(audio_track)
     pick_attack_interval = 0.1  # time removed from each onset to account for bias from pick attack, as discussed in analysis
-    pick_attack_interval_samples = round(0.1 * sample_frequency)
+    pick_attack_interval_samples = round(pick_attack_interval * sample_frequency)
     onsets = librosa.onset.onset_detect(
         y=audio_track, sr=sample_frequency, units="samples"
     )
