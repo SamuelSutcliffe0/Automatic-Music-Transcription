@@ -1,8 +1,14 @@
 import React, { useState } from "react";
 import { useNavigate} from "react-router-dom"
-import Button from '@mui/material/Button';
-import TextField from "@mui/material/TextField";
-import Alert from '@mui/material/Alert';
+import {
+    Alert,
+    Box,
+    Button,
+    Card,
+    Stack,
+    TextField,
+    Typography,
+} from "@mui/material";
  
 const AdminSQLTerminal: React.FC = () => {
     const [query, setQuery] = useState("")
@@ -50,22 +56,32 @@ const AdminSQLTerminal: React.FC = () => {
     };
 
     return (
-    <div>
-        {error && <Alert severity="error">{error}</Alert>}
-        <h1>Admin SQL Terminal</h1>
-        <p>Use this terminal to make manual edits to the SQL database</p>
-        <form onSubmit={handleSubmit}>
-            <TextField
-                type="text"
-                placeholder="Enter SQL Query Here"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-            />
-            <Button type="submit">Execute Query</Button>
-        </form>
-        <p dangerouslySetInnerHTML={{ __html: response }} />
-        <Button onClick={handleAdminLogout}>Logout</Button>
-    </div>
+    <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
+                <Stack spacing={2}>
+                    {error && <Alert severity="error">{error}</Alert>}
+                    <Typography variant="h1">
+                        Admin SQL Syntax
+                    </Typography>
+                    <Typography variant="body2">
+                        Use this terminal to make manual edits to the SQL database
+                    </Typography>
+                    <form onSubmit={handleSubmit}>
+                        <Stack spacing={2}>
+                        <TextField
+                            type="text"
+                            placeholder="Enter SQL Query Here"
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                        />
+                        <Button type="submit">Execute Query</Button>
+                        </Stack>
+                    </form>
+                    <p dangerouslySetInnerHTML={{ __html: response }} />
+                    <Button onClick={handleAdminLogout}>Logout</Button>
+            </Stack>
+        </Card>
+    </Box>
 );
 
 };

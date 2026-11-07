@@ -56,16 +56,18 @@ const Upload: React.FC = () => {
     return (
         <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
             <Card>
-            {error && <Alert severity="error">{error}</Alert>}
-            <Button {...getRootProps()}>
-                <input {...getInputProps()} />
-                <p>{message}</p>
-            </Button>
-            <Button
-                variant="text"
-                onClick={() => redirect("/welcome")}>
-                Back
-            </Button>
+                <Stack spacing={2}>
+                    {error && <Alert severity="error">{error}</Alert>}
+                    <Button {...getRootProps()}>
+                        <input {...getInputProps()} />
+                        <Typography variant="body2">
+                            {message}
+                        </Typography>
+                    </Button>
+                    <Button onClick={() => redirect("/welcome")}>
+                        Back
+                    </Button>
+                </Stack>
             </Card>
         </Box>
     );

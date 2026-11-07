@@ -4,16 +4,16 @@ const globalTheme = createTheme({
 
     palette: {
         primary: {
-            main: "#08263f",
+            main: "#b86b2d",
         },
         secondary: {
-            main: "#78afcf",
+            main: "#aec3fd",
         },
         error: {
             main: "#d32f2f",
         },
         background: {
-            default: "#f5f7fa",
+            default: "#083988",
         },
     },
 
@@ -52,6 +52,20 @@ const globalTheme = createTheme({
                 variant: "outlined",
                 size: "medium",
                 fullWidth: true,
+            },
+        },
+
+        MuiFab: {
+            defaultProps: {
+                variant: "extended",
+                size: "medium",
+            },
+            styleOverrides: {
+                root: {
+                    textTransform: "none", // uncapitalise buttons
+                    height: "50px",
+                    width: "200px"
+                },
             },
         },
 

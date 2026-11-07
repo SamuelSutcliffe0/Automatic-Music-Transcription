@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import Button from '@mui/material/Button';
-import Alert from '@mui/material/Alert';
+import { useNavigate } from 'react-router-dom';
+import {
+    Alert,
+    Box,
+    Button,
+    Card,
+    Stack,
+    TextField,
+    Typography,
+} from "@mui/material";
 
 const Welcome: React.FC = () => {
     const navigate = useNavigate();
@@ -20,6 +27,8 @@ const Welcome: React.FC = () => {
             setError("Something went wrong. Please try again.");
         }
     };
+
+    const redirect = useNavigate();
 
     const handleSessionUser = async () => {
         setError("");
@@ -42,15 +51,28 @@ const Welcome: React.FC = () => {
     }, []);
 
     return (
-        <div>
-            {error && <Alert severity="error">{error}</Alert>}
-            <h1>Welcome {username}!</h1>
-            <p>You logged in!!!</p>
-            <li> <Link to="/tabs">View Your Tabs</Link> </li>
-            <li> <Link to="/groups">View Your Groups</Link> </li>
-            <li> <Link to="/upload">Upload A New Tab</Link> </li>
-            <Button onClick={handleLogout}>Logout</Button>
-        </div>
+        <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
+            <Card>
+                <Stack spacing={2}>
+                {error && <Alert severity="error">{error}</Alert>}
+                <Typography variant="h1">
+                    Welcome {username}!
+                </Typography>
+                <Button onClick={() => redirect("/tabs")}>
+                    View Your Tabs
+                </Button>
+                <Button onClick={() => redirect("/groups")}>
+                    View Your Groups
+                </Button>
+                <Button onClick={() => redirect("/upload")}>
+                    Upload A New Tab
+                </Button>
+                <Button onClick={handleLogout}>
+                    Logout
+                </Button>
+                </Stack>
+            </Card>
+        </Box>
     );
 };
 
