@@ -60,13 +60,13 @@ const Signup: React.FC = () => {
             <Card>
                 <form onSubmit={handleSubmit}>
                     <Stack spacing={2}>
+                        {error && (
+                        <Alert severity="error">
+                            {error}
+                        </Alert>)}
                         <Typography variant="h1">
                             Sign Up
                         </Typography>
-                            {error && (
-                            <Alert severity="error">
-                                {error}
-                            </Alert>)}
                         <TextField
                             label="Username"
                             value={username}

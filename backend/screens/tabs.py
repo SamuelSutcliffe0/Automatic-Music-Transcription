@@ -7,6 +7,12 @@ class TabsScreen:
         self.app.add_url_rule(
             "/display_tabs", view_func=self.display_tabs, methods=["GET"]
         )
+        self.app.add_url_rule(
+            "/manage_entries", view_func=self.manage_entries, methods=["POST"]
+        )
+        self.app.add_url_rule(
+            "/get_entries", view_func=self.get_entries, methods=["POST"]
+        )
 
         self.db, self.cursor = utils.connect()
 
@@ -27,17 +33,126 @@ class TabsScreen:
         row = self.cursor.fetchall()
 
         # for each tab_id, recreate the tab and add it to the output
-        output = {}
-        for i in range(len(row)):
-            tab_id = row[i][0]
+        output = []
+
+        for row_data in row:
+            tab_id = row_data[0]
+
             head = utils.reconstruct_tabnodes(tab_id)
             tab = utils.convert_to_tablature_form(head)
 
-            formatted = "\n".join(
-            " ".join(str(x) for x in row)
-            for row in tab
-            )
+            formatted = "\n".join(" ".join(str(x) for x in row) for row in tab)
 
-            output[str(i+1)] = formatted
+            output.append({"tab_id": tab_id, "tab": formatted})
 
         return jsonify({"message": output})
+
+    @utils.auto_reconnect
+    def get_entries(self):
+
+        # find and return up to date entries for tabs to have checkbox entries in frontend
+
+        data = request.get_json()
+        tab_id = data["tab_id"]
+
+        self.cursor.execute(
+            """
+        SELECT group_id, group_name FROM UserGroups
+        ORDER BY group_id
+        """
+        )
+
+        all_groups = list(self.cursor.fetchall())
+        groups_in = self.get_groups_in(tab_id)
+
+        # format response
+
+        output = []
+
+        for group in all_groups:
+            output.append(
+                {
+                    "group_id": group[0],
+                    "group_name": group[1],
+                    "checked": group in groups_in,
+                }
+            )
+
+        return jsonify({"message": output})
+
+    @utils.auto_reconnect
+    def get_groups_in(self, tab_id):
+        self.cursor.execute(
+            """
+            SELECT UserGroups.group_id, UserGroups.group_name
+            FROM Entries
+            INNER JOIN UserGroups
+                ON Entries.group_id = UserGroups.group_id
+            WHERE Entries.tab_id=%s
+            ORDER BY UserGroups.group_id
+            """,
+            (tab_id,),
+        )
+        return list(self.cursor.fetchall())
+
+    @utils.auto_reconnect
+    def add_to_group(self, tab_id, group_id):
+
+        # add new entry into a group
+
+        # check tab not already in group
+        self.cursor.execute(
+            """
+        SELECT 1 FROM Entries 
+        WHERE tab_id = %s
+        AND group_id = %s
+        """,
+            (tab_id, group_id),
+        )
+        row = self.cursor.fetchone()
+        if row:
+            return jsonify({"error": "Tab already in group"})
+
+        # add tab to group if not already in
+        self.cursor.execute(
+            "INSERT INTO Entries (tab_id, group_id) VALUES (%s,%s)",
+            (tab_id, group_id),
+        )
+        self.db.commit()
+
+    @utils.auto_reconnect
+    def remove_from_group(self, tab_id, group_id):
+
+        # remove an entry from a group
+
+        self.cursor.execute(
+            """
+        DELETE FROM Entries 
+        WHERE tab_id = %s
+        AND group_id = %s
+        """,
+            (tab_id, group_id),
+        )
+        self.db.commit()
+
+    @utils.auto_reconnect
+    def manage_entries(self):
+
+        data = request.get_json()
+
+        tab_id = data["tab_id"]
+        groups = data["groups"]
+
+        current_groups = self.get_groups_in(tab_id)
+        current_ids = {group[0] for group in current_groups}
+
+        for group in groups:
+            group_id = group["group_id"]
+
+            if group["checked"] and group_id not in current_ids:
+                self.add_to_group(tab_id, group_id)
+
+            elif not group["checked"] and group_id in current_ids:
+                self.remove_from_group(tab_id, group_id)
+
+        return ""

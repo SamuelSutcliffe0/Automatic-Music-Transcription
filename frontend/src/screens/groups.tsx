@@ -53,8 +53,8 @@ const Groups: React.FC = () => {
                 </Typography>
                 {message !== "Loading..." && 
                 <Fab
-                    onClick={() => redirect("/welcome")}
-                    sx={{display: "flex", justifyContent: "center", alignItems: "center", padding: 2, position: "fixed"}}>
+                    sx={{ position: "fixed", bottom: 20, left: 20}}
+                    onClick={() => redirect("/welcome")}>
                     Back
                 </Fab>}
             </Stack>

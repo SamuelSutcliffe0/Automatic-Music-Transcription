@@ -10,13 +10,6 @@ class GroupsScreen:
         self.app.add_url_rule(
             "/new_group", view_func=self.create_new_group, methods=["POST"]
         )
-        self.app.add_url_rule(
-            "/add_entry", view_func=self.add_to_group, methods=["POST"]
-        )
-        self.app.add_url_rule(
-            "/remove_entry", view_func=self.remove_from_group, methods=["POST"]
-        )
-
         self.db, self.cursor = utils.connect()
 
     @utils.auto_reconnect
@@ -72,51 +65,5 @@ class GroupsScreen:
         self.cursor.execute(
             "INSERT INTO UserGroups (group_name) VALUES (%s)",
             (name,),
-        )
-        self.db.commit()
-
-    @utils.auto_reconnect
-    def add_to_group(self):
-
-        # add new entry into a group
-        data = request.get_json()
-        tab_id = data["tab_id"]
-        group_id = data["group_id"]
-
-        # check tab not already in group
-        self.cursor.execute(
-            """
-        SELECT 1 FROM Entries 
-        WHERE tab_id = %s
-        AND group_id = %s
-        """,
-            (tab_id, group_id),
-        )
-        row = self.cursor.fetchone()
-        if row:
-            return jsonify({"error": "Tab already in group"})
-
-        # add tab to group if not already in
-        self.cursor.execute(
-            "INSERT INTO Entries (tab_id, group_id) VALUES (%s,%s)",
-            (tab_id, group_id),
-        )
-        self.db.commit()
-
-    @utils.auto_reconnect
-    def remove_from_group(self):
-
-        # remove an entry from a group
-        data = request.get_json()
-        tab_id = data["tab_id"]
-        group_id = data["group_id"]
-
-        self.cursor.execute(
-            """
-        DELETE FROM Entries 
-        WHERE tab_id = %s
-        AND group_id = %s
-        """,
-            (tab_id, group_id),
         )
         self.db.commit()

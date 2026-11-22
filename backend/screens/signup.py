@@ -27,7 +27,6 @@ class SignUpScreen:
         password = utils.hash(raw_password, salt)
         confirm_password = utils.hash(raw_confirm, salt)
 
-
         # check for empty fields
         if not username or not password or not confirm_password:
             return jsonify({"error": "Please Complete All Fields"})
@@ -41,7 +40,7 @@ class SignUpScreen:
         row = self.cursor.fetchone()
         if row:
             return jsonify({"error": "Username Already Taken"})
-            
+
         # SQL to add the new user to database
         self.cursor.execute(
             "INSERT INTO Users (username, password, salt) VALUES (%s, %s, %s)",
@@ -49,6 +48,3 @@ class SignUpScreen:
         )
         self.db.commit()
         return jsonify({"message": "Signup Successful"})
-
-        
-

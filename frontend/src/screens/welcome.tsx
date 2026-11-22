@@ -62,7 +62,7 @@ const Welcome: React.FC = () => {
                     View Your Tabs
                 </Button>
                 <Button onClick={() => redirect("/groups")}>
-                    View Your Groups
+                    View Groups
                 </Button>
                 <Button onClick={() => redirect("/upload")}>
                     Upload A New Tab

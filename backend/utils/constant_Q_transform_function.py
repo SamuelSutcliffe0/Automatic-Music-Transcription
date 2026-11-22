@@ -19,7 +19,7 @@ def constant_q_transform(
     Q = quality_factor
 
     # instead of one long list, make list-of-lists (one per bin)
-    X = [[] for _ in range(k)]  # output (frames × bins)
+    X = [[] for _ in range(k)]  # output (frames x bins)
 
     # define bandwidths using geometric progression
     delta_f = []
@@ -60,7 +60,7 @@ def constant_q_transform(
             # normalise and store
             X[i].append(sum / window_len)
 
-    # convert list-of-lists into equal-length frames × bins matrix
+    # convert list-of-lists into equal-length frames x bins matrix
     min_frames = min(len(bin_frames) for bin_frames in X)
     X = np.array(
         [bin_frames[:min_frames] for bin_frames in X]
@@ -92,16 +92,16 @@ def extract_dominant_frequency(
     magnitude = np.abs(X) ** 2
     mean_magnitude = magnitude.mean(axis=0)
 
-    # Bias 1: window-length variance correction
+    # window-length variance correction
     centre_f = min_f * (2 ** (np.arange(k) / n))
     window_len = Q * sample_f / centre_f
     mean_magnitude_corrected = mean_magnitude * np.sqrt(window_len)
 
-    # Bias 2: harmonic-density correction
+    # harmonic-density correction
     harmonic_count = (centre_f[-1] / centre_f).clip(min=1)
     mean_magnitude_corrected /= harmonic_count
 
-    # Bias 3: spectral-slope whitening
+    # spectral-slope whitening
 
     # creates a 15 point moving average. A moving average slides along the array, making each bin just the sum of its 14 neighbours, averaging out the curve
     kernel = np.ones(15) / 15
