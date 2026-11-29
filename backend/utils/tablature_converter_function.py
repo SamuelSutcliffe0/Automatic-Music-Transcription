@@ -25,4 +25,4 @@ def convert_to_tablature_form(head: TabNode):
     tab.append(["|" for _ in range(6)])
     tab = np.array(tab)
 
-    return tab.T.tolist()
+    return list(tab.T)

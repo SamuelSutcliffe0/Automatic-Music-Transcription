@@ -33,7 +33,7 @@ def create_tab(audio_file):
         analysis_interval = audio_track[start:end]
         note = determine_note(
             extract_dominant_frequency(
-                constant_q_transform(analysis_interval, sample_frequency),
+                analysis_interval,
                 sample_frequency,
             )
         )

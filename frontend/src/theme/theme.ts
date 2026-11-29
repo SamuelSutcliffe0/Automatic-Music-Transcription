@@ -19,15 +19,10 @@ const globalTheme = createTheme({
 
     typography: {
         fontFamily: "Roboto, Arial, sans-serif",
-
         h1: {
             fontSize: "2rem",
             fontWeight: 700,
         },
-    },
-
-    shape: {
-        borderRadius: 10,
     },
 
     components: {
@@ -60,6 +55,7 @@ const globalTheme = createTheme({
                 variant: "extended",
                 size: "medium",
             },
+
             styleOverrides: {
                 root: {
                     textTransform: "none", // uncapitalise buttons

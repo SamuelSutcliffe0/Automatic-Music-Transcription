@@ -3,6 +3,7 @@ import utils
 import screens
 import os
 import pymysql
+from dotenv import load_dotenv
 from flask_cors import CORS
 
 
@@ -11,8 +12,9 @@ class Website:
         # Create Flask app backend
         self.app = Flask(__name__)
 
-        # Secret key used to hide cookies, reverts to dev_secret if SECRET KEY not in .env file or .env doesn't exist
-        self.app.secret_key = os.environ.get("SECRET_KEY", "dev_secret")
+        load_dotenv()
+        # Secret key used to hide cookies, so cookies can't be changed in the browser without this key, preventing users from just putting in another users username as a cookie to login
+        self.app.secret_key = os.getenv("SECRET_KEY")
 
         # Handle session keys
         self.app.config["SESSION_PERMANENT"] = False

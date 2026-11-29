@@ -23,7 +23,7 @@ def padding(integer: int, n: int = 16) -> str:
     if len(string) < target_length:
         string += "0" * (target_length - len(string))
 
-    length_64 = bin(integer % (2**64))[2:].zfill(64)
+    length_64 = bin(integer % (2**64))[2:].zfill(64) # the 2: here avoids the 0x part of the binary
     string += length_64
 
     return string
@@ -108,10 +108,15 @@ def calculate_W(chunk: str) -> list:
         W.append(int(chunk[32 * i : 32 * (i + 1)]))
 
     for i in range(16, 64):
+
+        #s0 = (W[i-15] right rotate 7) XOR (W[i-15] right rotate 18) XOR (W[i-15] right shift 3)
+        #s1 = (W[i-2] right rotate 17) XOR (W[i-2] right rotate 19) XOR (W[i-2] right shift 10)
+        #W(i) = W[i-16] + s0 + W[9-7] + s1
+
         s0 = right_rotate(W[i - 15], 7) ^ right_rotate(W[i - 15], 18) ^ (W[i - 15] >> 3)
         s1 = right_rotate(W[i - 2], 17) ^ right_rotate(W[i - 2], 19) ^ (W[i - 2] >> 10)
-        W_i = (W[i - 16] + s0 + W[i - 7] + s1) & 0xFFFFFFFF
-        W.append(W_i)
+        Wi = (W[i - 16] + s0 + W[i - 7] + s1) & 0xFFFFFFFF
+        W.append(Wi)
 
     return W
 
@@ -125,18 +130,40 @@ def chunk_cycle(buffer_values: list, chunk: bytes) -> list:
     return buffer_values
 
 
-def round_step(buffer_values: list, W: list, K: list) -> tuple:
+def round_step(buffer_values, W, K):
     A, B, C, D, E, F, G, H = buffer_values
+
+    # Ch = (E AND F) XOR ((NOT E) AND G)
+    # Ma = (A AND B) XOR (A AND C) XOR (B AND C)
+
     Ch = (E & F) ^ ((~E) & G)
     Ma = (A & B) ^ (A & C) ^ (B & C)
+
+    # ∑A = (A>>2) XOR (A>>13) XOR (A>>22)
+    # ∑E = (E>>6) XOR (E>>11) XOR (E>>25)
 
     ΣA = right_rotate(A, 2) ^ right_rotate(A, 13) ^ right_rotate(A, 22)
     ΣE = right_rotate(E, 6) ^ right_rotate(E, 11) ^ right_rotate(E, 25)
 
-    T1 = (H + ΣE + Ch + K + W) & 0xFFFFFFFF
-    T2 = (ΣA + Ma) & 0xFFFFFFFF
+    # T1 = H + ΣE + Ch + K[i] + W[i]
+    # T2 = ΣA + Ma
 
-    return ((T1 + T2) & 0xFFFFFFFF, A, B, C, (D + T1) & 0xFFFFFFFF, E, F, G)
+    T1 = (H + ΣE + Ch + K + W) & 0xffffffff
+    T2 = (ΣA + Ma) & 0xffffffff
+
+
+    new_buffer_values = (
+    (T1 + T2) & 0xffffffff, # A = T1 + T2
+    A,                      # B = A
+    B,                      # C = B
+    C,                      # D = C
+    (D + T1) & 0xffffffff,  # E = D + T1
+    E,                      # F = E        
+    F,                      # G = F                  
+    G)                      # H = G  
+    
+   
+    return new_buffer_values
 
 
 def hash(message: str, salt: bytes) -> str:
@@ -157,4 +184,10 @@ def hash(message: str, salt: bytes) -> str:
     for i in range(16):
         buffer_values = chunk_cycle(buffer_values, padded[512 * i : 512 * (i + 1)])
 
-    return "".join(f"{v:08x}" for v in buffer_values)
+    # turn into hexadecimal string
+    hex_buffer_values = []
+    for each in buffer_values:
+        hex_buffer_values.append(f"{each:08x}") # 08 means 0 padded up to 8 characters and x means lowercase hexadecimal
+    hash_string = "".join(hex_buffer_values)
+
+    return hash_string
