@@ -13,12 +13,12 @@ import {
     FormGroup
 } from "@mui/material";
 
-interface TabData {
+interface Tab {
     tab_id: number;
     tab: string;
 }
 
-interface GroupEntry {
+interface GroupEntries {
     group_id: number;
     group_name: string;
     checked: boolean;
@@ -31,8 +31,8 @@ const Tabs: React.FC = () => {
     const [error, setError] = useState("");
     const [message, setMessage] = useState("Loading...");
 
-    const [tabs, setTabs] = useState<TabData[]>([]);
-    const [entries, setEntries] = useState<GroupEntry[]>([]);
+    const [tabs, setTabs] = useState<Tab[]>([]);
+    const [entries, setEntries] = useState<GroupEntries[]>([]);
 
     const [managingTab, setManagingTab] = useState<number | null>(null);
 
@@ -52,10 +52,7 @@ const Tabs: React.FC = () => {
 
             const data = await res.json();
 
-            if (data.error) {
-                setError(data.error);
-                return;
-            }
+            if (data.error) {return setError(data.error)}
 
             setTabs(data.message);
 
@@ -108,12 +105,11 @@ const Tabs: React.FC = () => {
 
     const handleSave = async () => {
 
-        if (managingTab === null) {return;}
         setError("");
 
         try {
 
-            const res = await fetch(
+            await fetch(
                 "http://localhost:5000/manage_entries",
                 {
                     method: "POST",
@@ -136,9 +132,7 @@ const Tabs: React.FC = () => {
         }
     };
 
-    useEffect(() => {
-        handleDisplayTabs();
-    }, []);
+    useEffect(() => {handleDisplayTabs();},[]);
 
     return (
         <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
@@ -154,7 +148,7 @@ const Tabs: React.FC = () => {
                 <Typography>
                     {message}
                 </Typography>
-
+                
                 {tabs.map(tab => (
                     <Box key={tab.tab_id}>
                         <pre>{tab.tab}</pre>
@@ -173,8 +167,7 @@ const Tabs: React.FC = () => {
             </Stack>
 
             {managingTab !== null &&
-            <Card
-                sx={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 450, height: 600, padding: 3, display: "flex", flexDirection: "column"}}>
+            <Card sx={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: 450, height: 600, padding: 3, display: "flex", flexDirection: "column"}}>
                 <Typography
                     variant="body2"
                     sx={{ marginBottom: 2 }}>
@@ -218,12 +211,11 @@ const Tabs: React.FC = () => {
 
             </Card>}
 
-            {tabs.length > 0 &&
             <Fab
                 sx={{ position: "fixed", bottom: 20, left: 20}}
                 onClick={() => redirect("/welcome")}>
                 Back
-            </Fab>}
+            </Fab>
 
         </Box>
     );

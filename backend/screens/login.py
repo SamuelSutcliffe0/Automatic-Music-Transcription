@@ -11,7 +11,7 @@ class LoginScreen:
     @utils.auto_reconnect
     def login(self):
 
-        # recieve form fields from frontend
+        # receive form fields from frontend
         data = request.get_json()
         username = data["username"]
         password = data["password"]

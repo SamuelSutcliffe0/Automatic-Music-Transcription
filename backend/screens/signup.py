@@ -14,7 +14,7 @@ class SignUpScreen:
         # generate unique user salt of 4 byte binary
         salt = os.urandom(4)
 
-        # recieve form fields from frontend
+        # receive form fields from frontend
         data = request.get_json()
         username = data["username"]
         raw_password = data["password"]

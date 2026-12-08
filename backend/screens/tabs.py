@@ -35,8 +35,8 @@ class TabsScreen:
         # for each tab_id, recreate the tab and add it to the output
         output = []
 
-        for row_data in row:
-            tab_id = row_data[0]
+        for data in row:
+            tab_id = data[0]
 
             head = utils.reconstruct_tabnodes(tab_id)
             tab = utils.convert_to_tablature_form(head)
@@ -74,7 +74,7 @@ class TabsScreen:
                 {
                     "group_id": group[0],
                     "group_name": group[1],
-                    "checked": group in groups_in,
+                    "checked": (group in groups_in),
                 }
             )
 
@@ -100,20 +100,6 @@ class TabsScreen:
 
         # add new entry into a group
 
-        # check tab not already in group
-        self.cursor.execute(
-            """
-        SELECT 1 FROM Entries 
-        WHERE tab_id = %s
-        AND group_id = %s
-        """,
-            (tab_id, group_id),
-        )
-        row = self.cursor.fetchone()
-        if row:
-            return jsonify({"error": "Tab already in group"})
-
-        # add tab to group if not already in
         self.cursor.execute(
             "INSERT INTO Entries (tab_id, group_id) VALUES (%s,%s)",
             (tab_id, group_id),

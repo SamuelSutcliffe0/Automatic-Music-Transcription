@@ -13,7 +13,7 @@ class AdminLoginScreen:
     @utils.auto_reconnect
     def admin_login(self):
 
-        # recieve form fields from frontend
+        # receive form fields from frontend
         data = request.get_json()
         username = data["username"]
         password = data["password"]

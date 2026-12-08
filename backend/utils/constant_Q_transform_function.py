@@ -43,7 +43,7 @@ def constant_q_transform(signal, sample_frequency):
         Nks.append(Nk)
 
         Hk = int(round(Nk * hop_size_scale))
-        Hk = max(Hk, 50)
+        Hk = max(Hk, 25)
         Hks.append(Hk)
 
     x = apply_zero_padding(x_raw, Nks[0])

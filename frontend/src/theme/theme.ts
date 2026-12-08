@@ -12,9 +12,7 @@ const globalTheme = createTheme({
         error: {
             main: "#d32f2f",
         },
-        background: {
-            default: "#083988",
-        },
+
     },
 
     typography: {
