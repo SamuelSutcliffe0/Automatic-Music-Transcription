@@ -136,7 +136,6 @@ const Tabs: React.FC = () => {
 
     return (
         <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
-
             <Stack spacing={2}>
                 {error &&
                 <Alert severity="error">
@@ -149,14 +148,16 @@ const Tabs: React.FC = () => {
                     {message}
                 </Typography>
                 
+                
                 {tabs.map(tab => (
                     <Box key={tab.tab_id}>
                         <pre>{tab.tab}</pre>
+                        {managingTab === null &&
                         <Fab
                             color="secondary"
                             onClick={() => handleGroupControl(tab.tab_id)}>
                             Manage Groups
-                        </Fab>
+                        </Fab>}
                     </Box>
                 ))}
 
@@ -176,18 +177,16 @@ const Tabs: React.FC = () => {
 
                 <Box sx={{ flexGrow: 1, overflowY: "auto"}}>
                     <FormGroup>
-                        {entries.map((group, index) => (
-                        <FormControlLabel
-                            key={group.group_id}
-                            label={group.group_name}
+                    {entries.map((group, index) => (
+                        <FormControlLabel 
                             control={
-                                <Checkbox
-                                    checked={group.checked}
-                                    onChange={(e) => {
-                                    entries[index].checked = e.target.checked;
-                                    setEntries([...entries]);
-                                    }}/>
-                        }/>))}
+                            <Checkbox 
+                                checked={group.checked} 
+                                onChange={(e) => {entries[index].checked = e.target.checked; setEntries([...entries])}}/>} // Forces a refresh for the group.checked. It wasn't working till adding the new setEntries.
+                                // The ... means except any number of arguments
+                                label={group.group_name}/>
+                            
+                    ))}
                     </FormGroup>
                 </Box>
 
