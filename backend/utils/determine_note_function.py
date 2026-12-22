@@ -37,14 +37,16 @@ def partition(array: list, low: int, high: int):
     j = high + 1
 
     while True:
-        while True:
+        check = True
+        while check:
             i = i + 1
             if array[i]["frequency"] >= pivot["frequency"]:
-                break
-        while True:
+                check = False
+        check = True
+        while check:
             j = j - 1
             if array[j]["frequency"] <= pivot["frequency"]:
-                break
+                check = False
         if i >= j:
             return j
         array[i], array[j] = array[j], array[i]

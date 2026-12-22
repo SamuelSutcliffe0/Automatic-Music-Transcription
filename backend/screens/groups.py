@@ -26,7 +26,7 @@ class GroupsScreen:
         for group in groups:
             group_id = group[0]
             group_name = group[1]
-            
+
             sub_output = []
             sub_output.append(f"<br><b>{group_name}</b><br>")
 
@@ -49,9 +49,6 @@ class GroupsScreen:
                 tab = utils.convert_to_tablature_form(head)
                 formatted = "<br>".join(" ".join(str(x) for x in row) for row in tab)
                 sub_output.append(f"{formatted}<br>")
-
-
-                
 
             # add group to full output
             output.append((" ".join(sub_output)))

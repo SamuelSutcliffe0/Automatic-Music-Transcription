@@ -87,7 +87,7 @@ class TabsScreen:
             SELECT UserGroups.group_id, UserGroups.group_name
             FROM Entries
             INNER JOIN UserGroups
-                ON Entries.group_id = UserGroups.group_id
+            ON Entries.group_id = UserGroups.group_id
             WHERE Entries.tab_id=%s
             ORDER BY UserGroups.group_id
             """,

@@ -16,8 +16,8 @@ class UploadScreen:
         user_id = session.get("user_id")
         if not user_id:
             return jsonify({"error": "User not logged in correctly"})
-        
+
         head = utils.create_tab(audio_file)
         utils.deconstruct_tabnodes(head, user_id)
-        
+
         return jsonify({"message": "upload successful"})

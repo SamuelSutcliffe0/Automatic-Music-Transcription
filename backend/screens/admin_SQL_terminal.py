@@ -17,18 +17,18 @@ class AdminSQLTerminalScreen:
     @utils.auto_reconnect
     def admin_SQL(self):
 
-        # recieve form fields from frontend
+        # receive form fields from frontend
         data = request.get_json()
         query = data["query"]
 
-        # try executing the providided SQL
+        # try executing the provided SQL
         try:
             self.cursor.execute(query)
             response = self.cursor.fetchall()
             self.db.commit()
         # return error
         except Exception as e:
-            return jsonify({"error": f"Inncorrect SQL: {e}"})
+            return jsonify({"error": f"Incorrect SQL: {e}"})
 
         # return SQL result if relevant
         if response:
@@ -80,5 +80,8 @@ class AdminSQLTerminalScreen:
         """)
         average_tab_length = self.cursor.fetchone()[0]
 
-        return jsonify({"message": f"<b>Average Tab Length: {average_tab_length},<br>Average Number of Tabs Per User: {average_tabs_per_user}</b>"})
-
+        return jsonify(
+            {
+                "message": f"<b>Average Tab Length: {average_tab_length},<br>Average Number of Tabs Per User: {average_tabs_per_user}</b>"
+            }
+        )
