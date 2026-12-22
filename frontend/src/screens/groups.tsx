@@ -81,9 +81,9 @@ const Groups: React.FC = () => {
                     {message}
                 </Typography>
 
-                <div dangerouslySetInnerHTML={{ __html: groups }}
+                <p dangerouslySetInnerHTML={{ __html: groups }}
                 style={{ fontFamily: "monospace"
-                 }}/>
+                }}/>
 
                 <Fab
                     sx={{ position: "fixed", bottom: 20, left: 20}}

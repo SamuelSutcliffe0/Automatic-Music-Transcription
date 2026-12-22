@@ -56,15 +56,29 @@ class AdminSQLTerminalScreen:
         average_tabs_per_user = None
 
         self.cursor.execute("""
-        SELECT AVG(COUNT(tab_id)) FROM Users, Tabs
-        WHERE Tabs.user_id = Users.user_id
+        SELECT AVG(number_of_tabs) FROM (
+            SELECT COUNT(Tabs.tab_id) AS number_of_tabs
+            FROM Users
+            LEFT JOIN Tabs
+            ON (Users.user_id = Tabs.user_id)
+            GROUP BY Users.user_id
+        ) AS T
         """)
-        average_tabs_per_user = self.cursor.fetchone()
+        average_tabs_per_user = self.cursor.fetchone()[0]
 
         # average tab length across all users
         average_tab_length = None
         self.cursor.execute("""
-        SELECT AVG(COUNT(order_id)) FROM Users, Tabs, TabNodes
-        WHERE Tabs.user_id = Users.user_id
-        AND Tabs.tab_id = TabNodes.tab_id
+        SELECT AVG(length_of_tabs) FROM (
+            SELECT COUNT(TabNodes.node_id) AS length_of_tabs
+            FROM Tabs
+            INNER JOIN TabNodes
+            ON (Tabs.tab_id = TabNodes.tab_id)
+            GROUP BY Tabs.tab_id
+        ) AS T
+
         """)
+        average_tab_length = self.cursor.fetchone()[0]
+
+        return jsonify({"message": f"<b>Average Tab Length: {average_tab_length},<br>Average Number of Tabs Per User: {average_tabs_per_user}</b>"})
+

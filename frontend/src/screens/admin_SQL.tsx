@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useNavigate} from "react-router-dom"
+import React, { useState,useEffect } from "react";
+import { useNavigate } from "react-router-dom"
 import {
     Alert,
     Box,
@@ -14,7 +14,8 @@ const AdminSQLTerminal: React.FC = () => {
     const [query, setQuery] = useState("")
     const [response, setResponse] = useState("")
     const [error, setError] = useState("");
-    const navigate = useNavigate()
+    const [stats, setStats] = useState("");
+    const navigate = useNavigate();
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -55,13 +56,33 @@ const AdminSQLTerminal: React.FC = () => {
         }
     };
 
+    const handleAdminStats =  async () => {
+        try {
+            const res = await fetch("http://localhost:5000/admin_stats", {
+                method: "GET",
+                credentials: "include"
+            });
+
+            const data = await res.json();
+
+            if (data.error) return setError(data.error);
+
+            if (data.message) return setStats(data.message)
+        } catch {
+            setError("Something went wrong. Please try again.");
+        }
+    
+    };
+
+    useEffect(() => {handleAdminStats();},[]);
+
     return (
     <Box sx={{ minHeight: "100vh", display: "flex", justifyContent: "center", alignItems: "center", padding: 2,}}>
             <Card>
                 <Stack spacing={2}>
                     {error && <Alert severity="error">{error}</Alert>}
                     <Typography variant="h1">
-                        Admin SQL Syntax
+                        Admin SQL Terminal
                     </Typography>
                     <Typography variant="body2">
                         Use this terminal to make manual edits to the SQL database
@@ -78,6 +99,7 @@ const AdminSQLTerminal: React.FC = () => {
                         </Stack>
                     </form>
                     <p dangerouslySetInnerHTML={{ __html: response }} />
+                    <p dangerouslySetInnerHTML={{ __html: stats }} />
                     <Button onClick={handleAdminLogout}>Logout</Button>
             </Stack>
         </Card>
