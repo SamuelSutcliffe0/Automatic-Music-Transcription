@@ -42,10 +42,12 @@ def deconstruct_tabnodes(head: TabNode, user_id: int) -> None:
 def reconstruct_tabnodes(tab_id: int) -> TabNode | None:
 
     db, cursor = connect()
+
     cursor.execute(
         "SELECT string_number, fret_number FROM TabNodes WHERE tab_id=%s ORDER BY order_id",
         (tab_id,),
     )
+    
     rows = cursor.fetchall()
     dummy = TabNode()
     current = dummy

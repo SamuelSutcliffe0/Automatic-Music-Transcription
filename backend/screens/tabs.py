@@ -3,6 +3,8 @@ from .imports import *
 
 class TabsScreen:
     def __init__(self, app):
+
+        # add URL rules for the server-side processing
         self.app = app
         self.app.add_url_rule(
             "/display_tabs", view_func=self.display_tabs, methods=["GET"]
@@ -19,7 +21,9 @@ class TabsScreen:
     @utils.auto_reconnect
     def display_tabs(self):
 
-        # must return every tab for the user currently logged in
+        """
+        Returns every tab the user currently logged in has created.
+        """
 
         # check if the user's session exists
         if not session["username"] and not session["user_id"]:
@@ -50,8 +54,11 @@ class TabsScreen:
     @utils.auto_reconnect
     def get_entries(self):
 
-        # find and return up to date entries for tabs to have checkbox entries in frontend
+        """
+        Find and return up to date entries for tabs to have checkbox entries in frontend.
+        """
 
+        # get the post data
         data = request.get_json()
         tab_id = data["tab_id"]
 
@@ -62,10 +69,11 @@ class TabsScreen:
         """
         )
 
+        # find which groups the tab is in and return a list of all the groups
         all_groups = list(self.cursor.fetchall())
         groups_in = self.get_groups_in(tab_id)
 
-        # format response
+        # format and send response
 
         output = []
 
@@ -82,6 +90,11 @@ class TabsScreen:
 
     @utils.auto_reconnect
     def get_groups_in(self, tab_id):
+
+        """
+        Get all the groups the tab is in.
+        """
+
         self.cursor.execute(
             """
             SELECT UserGroups.group_id, UserGroups.group_name
@@ -98,7 +111,9 @@ class TabsScreen:
     @utils.auto_reconnect
     def add_to_group(self, tab_id, group_id):
 
-        # add new entry into a group
+        """
+        Add new entry into a group.
+        """
 
         self.cursor.execute(
             "INSERT INTO Entries (tab_id, group_id) VALUES (%s,%s)",
@@ -109,7 +124,9 @@ class TabsScreen:
     @utils.auto_reconnect
     def remove_from_group(self, tab_id, group_id):
 
-        # remove an entry from a group
+        """
+        Remove an entry from a group.
+        """
 
         self.cursor.execute(
             """
@@ -124,11 +141,17 @@ class TabsScreen:
     @utils.auto_reconnect
     def manage_entries(self):
 
+        """
+        Find which groups the tab is no longer in and remove it from those groups in the database, and vice versa for new groups.
+        """
+
+        # receive updated check list for groups the tab is in
         data = request.get_json()
 
         tab_id = data["tab_id"]
         groups = data["groups"]
-
+        
+        # find the groups it is in and then remove/add to other groups where appropriate
         current_groups = self.get_groups_in(tab_id)
         current_ids = {group[0] for group in current_groups}
 
@@ -141,4 +164,5 @@ class TabsScreen:
             elif not group["checked"] and group_id in current_ids:
                 self.remove_from_group(tab_id, group_id)
 
+        # empty return to fulfil frontend await
         return ""

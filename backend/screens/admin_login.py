@@ -3,6 +3,8 @@ from .imports import *
 
 class AdminLoginScreen:
     def __init__(self, app):
+
+        # add URL rules for the server-side processing
         self.app = app
         self.app.add_url_rule(
             "/admin_login", view_func=self.admin_login, methods=["POST"]
@@ -12,6 +14,10 @@ class AdminLoginScreen:
 
     @utils.auto_reconnect
     def admin_login(self):
+
+        """
+        Takes the admin user's login credentials and validates them against the database, logging them in if valid.
+        """
 
         # receive form fields from frontend
         data = request.get_json()

@@ -3,6 +3,8 @@ from .imports import *
 
 class GroupsScreen:
     def __init__(self, app):
+
+        # add URL rules for the server-side processing
         self.app = app
         self.app.add_url_rule(
             "/display_groups", view_func=self.display_groups, methods=["GET"]
@@ -15,7 +17,9 @@ class GroupsScreen:
     @utils.auto_reconnect
     def display_groups(self):
 
-        # must return every group
+        """
+        Display all the groups with their tabs.
+        """
 
         # select all groups
         self.cursor.execute("SELECT group_id, group_name FROM UserGroups")
@@ -58,10 +62,14 @@ class GroupsScreen:
     @utils.auto_reconnect
     def create_new_group(self):
 
+        """
+        Create a new group using the name provided.
+        """
+
         # create new group
         data = request.get_json()
         if not data["name"]:
-            return jsonify({"errror": "Please enter a name"})
+            return jsonify({"error": "Please enter a name"})
 
         name = data["name"]
 
@@ -73,6 +81,7 @@ class GroupsScreen:
         if self.cursor.fetchone():
             return jsonify({"error": "This group name is already in use"})
 
+        # if unique, add to database
         self.cursor.execute(
             "INSERT INTO UserGroups (group_name) VALUES (%s)",
             (name,),

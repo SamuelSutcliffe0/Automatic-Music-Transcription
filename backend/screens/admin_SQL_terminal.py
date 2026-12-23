@@ -3,6 +3,8 @@ from .imports import *
 
 class AdminSQLTerminalScreen:
     def __init__(self, app):
+
+        # add URL rules for the server-side processing
         self.app = app
         self.app.add_url_rule("/admin_SQL", view_func=self.admin_SQL, methods=["POST"])
         self.app.add_url_rule(
@@ -17,6 +19,10 @@ class AdminSQLTerminalScreen:
     @utils.auto_reconnect
     def admin_SQL(self):
 
+        """
+        Runs an admin's SQL query from the admin terminal.
+        """
+
         # receive form fields from frontend
         data = request.get_json()
         query = data["query"]
@@ -26,6 +32,7 @@ class AdminSQLTerminalScreen:
             self.cursor.execute(query)
             response = self.cursor.fetchall()
             self.db.commit()
+
         # return error
         except Exception as e:
             return jsonify({"error": f"Incorrect SQL: {e}"})
@@ -46,15 +53,24 @@ class AdminSQLTerminalScreen:
             return jsonify({"message": "No Response"})
 
     def admin_logout(self):
+
+        """
+        Removes session cookies when an admin user logs out.
+        """
+
         # when logging out, the session's details are removed such that they can't be used by manually routing to other pages after logout
         session.clear()
         return ""
 
     @utils.auto_reconnect
     def admin_stats(self):
+
+        """
+        Calculates the preset admin SQL statistics for the current database.
+        """
+
         # average number of tabs per user
         average_tabs_per_user = None
-
         self.cursor.execute("""
         SELECT AVG(number_of_tabs) FROM (
             SELECT COUNT(Tabs.tab_id) AS number_of_tabs
@@ -80,8 +96,5 @@ class AdminSQLTerminalScreen:
         """)
         average_tab_length = self.cursor.fetchone()[0]
 
-        return jsonify(
-            {
-                "message": f"<b>Average Tab Length: {average_tab_length},<br>Average Number of Tabs Per User: {average_tabs_per_user}</b>"
-            }
-        )
+        # format and return output
+        return jsonify({"message": f"<b>Average Tab Length: {average_tab_length},<br>Average Number of Tabs Per User: {average_tabs_per_user}</b>"})

@@ -1,7 +1,13 @@
 from .imports import *
 
 
-def valid(username, password):
+def valid(username, password, confirm_password):
+
+    if not username or not password or not confirm_password:
+        return "Please Complete All Fields"
+
+    if password != confirm_password:
+        return "Passwords Don't Match"
 
     if len(password) < 8:
         return "Password must be at least 8 characters long"

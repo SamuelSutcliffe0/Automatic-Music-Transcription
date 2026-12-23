@@ -3,6 +3,8 @@ from .imports import *
 
 class LoginScreen:
     def __init__(self, app):
+
+        # add URL rules for the server-side processing
         self.app = app
         self.app.add_url_rule("/login", view_func=self.login, methods=["POST"])
 
@@ -10,6 +12,10 @@ class LoginScreen:
 
     @utils.auto_reconnect
     def login(self):
+
+        """
+        Takes the user's login credentials and validates them against the database, logging them in if valid.
+        """
 
         # receive form fields from frontend
         data = request.get_json()
